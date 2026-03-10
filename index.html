@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MMM Iron Shop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #111827;
+      --card: #020617;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.12);
+      --accent-strong: #16a34a;
+      --border-subtle: rgba(148, 163, 184, 0.25);
+      --border-strong: rgba(148, 163, 184, 0.5);
+      --text-main: #e5e7eb;
+      --text-soft: #9ca3af;
+      --text-muted: #6b7280;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.1);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.85);
+      --shadow-subtle: 0 10px 30px rgba(15, 23, 42, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #1d283a 0, #020617 40%);
+      color: var(--text-main);
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1160px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.98));
+      border-radius: 28px;
+      padding: 24px 26px 26px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .shop-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .shop-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--accent-soft), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #bbf7d0;
+    }
+
+    .shop-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #bbf7d0, #22c55e 46%, #15803d 100%);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f9fafb;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.95));
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .pill strong {
+      font-size: 13px;
+      color: #e5e7eb;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #eab308, #f97316);
+      box-shadow: 0 0 8px rgba(234, 179, 8, 0.8);
+    }
+
+    .pill-key {
+      padding: 3px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 10px;
+      color: #9ca3af;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 18px;
+    }
+
+    section {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.98), #020617);
+      border: 1px solid var(--border-subtle);
+      padding: 14px 14px 16px;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #cbd5f5;
+    }
+
+    .section-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .tiny-pill {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text-soft);
+    }
+
+    /* Products */
+    .products-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 0.8fr);
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: start;
+    }
+
+    .panel {
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: radial-gradient(circle at top left, #020617, #020617);
+      padding: 10px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .product-card {
+      position: relative;
+      padding: 10px 10px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: radial-gradient(circle at top, #111827, #020617);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      overflow: hidden;
+    }
+
+    .product-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(34, 197, 94, 0.08), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      pointer-events: none;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.9);
+      border-color: var(--accent);
+      background: radial-gradient(circle at top, #020617, #020617);
+    }
+
+    .product-card:hover::before {
+      opacity: 1;
+    }
+
+    .product-name {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .product-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #e5e7eb;
+    }
+
+    .product-price {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f97316;
+    }
+
+    .product-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      font-size: 11px;
+    }
+
+    .qty-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(31, 41, 55, 0.9);
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      padding: 0;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .qty-btn:hover {
+      background: rgba(55, 65, 81, 1);
+      transform: translateY(-1px);
+    }
+
+    .qty-value {
+      min-width: 16px;
+      text-align: center;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: -4px;
+    }
+
+    /* Cart & Billing */
+    .cart-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-list {
+      max-height: 190px;
+      overflow-y: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: radial-gradient(circle at top left, #020617, #020617);
+      padding: 6px 6px 4px;
+      scrollbar-width: thin;
+      scrollbar-color: #4b5563 transparent;
+    }
+
+    .cart-empty {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 1.4fr auto auto auto;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      margin-bottom: 4px;
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.9), #020617);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .cart-item-name {
+      font-weight: 500;
+    }
+
+    .cart-item-qty {
+      font-size: 11px;
+      color: var(--text-soft);
+      text-align: center;
+    }
+
+    .cart-qty-input {
+      width: 70px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 1);
+      background: rgba(15, 23, 42, 0.95);
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--text-main);
+      outline: none;
+      text-align: center;
+    }
+
+    .cart-qty-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4);
+      background: #020617;
+    }
+
+    .cart-item-amount {
+      font-weight: 600;
+      color: #f97316;
+      text-align: right;
+    }
+
+    .cart-item-remove {
+      border: none;
+      background: var(--danger-soft);
+      color: #fecaca;
+      font-size: 11px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .cart-item-remove:hover {
+      background: rgba(248, 113, 113, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .billing-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .bill-box {
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(55, 65, 81, 1);
+      padding: 8px 10px 10px;
+      background: radial-gradient(circle at top left, #020617, #020617);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .bill-row strong {
+      font-size: 13px;
+    }
+
+    .bill-total {
+      border-top: 1px dashed rgba(75, 85, 99, 1);
+      padding-top: 6px;
+      margin-top: 2px;
+    }
+
+    .bill-total-amount {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .payment-methods {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .pay-chip {
+      flex: 1 0 0;
+      min-width: 70px;
+      text-align: center;
+      padding: 6px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(55, 65, 81, 1);
+      font-size: 11px;
+      color: var(--text-soft);
+      background: rgba(15, 23, 42, 0.95);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .pay-chip.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #bbf7d0;
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4);
+    }
+
+    .bill-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      flex: 1;
+      border-radius: var(--radius-pill);
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #052e16;
+      box-shadow: 0 10px 30px rgba(22, 163, 74, 0.55);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(22, 163, 74, 0.8);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 1);
+      border: 1px solid rgba(55, 65, 81, 1);
+      color: var(--text-soft);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(31, 41, 55, 1);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .customer-inputs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    input,
+    select {
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 1);
+      background: rgba(15, 23, 42, 0.95);
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    input::placeholder {
+      color: var(--text-muted);
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4);
+      background: #020617;
+    }
+
+    /* Summary */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 10px;
+    }
+
+    .stat-card {
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(55, 65, 81, 1);
+      padding: 8px 10px 10px;
+      background: radial-gradient(circle at top left, #020617, #020617);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .stat-main {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .orders-list {
+      max-height: 150px;
+      overflow-y: auto;
+      margin-top: 4px;
+      border-radius: 10px;
+      border: 1px dashed rgba(55, 65, 81, 1);
+      padding: 6px;
+      font-size: 11px;
+      color: var(--text-soft);
+      scrollbar-width: thin;
+      scrollbar-color: #4b5563 transparent;
+    }
+
+    .order-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) auto;
+      gap: 4px;
+      padding: 4px 5px;
+      border-radius: 8px;
+      border: 1px solid rgba(31, 41, 55, 1);
+      margin-bottom: 4px;
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .order-row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .order-row-title {
+      font-size: 11px;
+      color: #e5e7eb;
+    }
+
+    .order-row-items {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .order-row-amount {
+      text-align: right;
+      font-weight: 600;
+      color: #f97316;
+    }
+
+    .order-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 1);
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+
+    .order-tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #bfdbfe, #3b82f6);
+    }
+
+    .month-select {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .month-select select {
+      width: 120px;
+    }
+
+    /* QR */
+    .qr-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 150px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .qr-box {
+      width: 150px;
+      height: 150px;
+      border-radius: 14px;
+      border: 1px solid rgba(55, 65, 81, 1);
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.95), #020617);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .qr-box img,
+    .qr-box canvas {
+      width: 140px;
+      height: 140px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 6px;
+    }
+
+    .qr-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .status-message {
+      font-size: 11px;
+      margin-top: 4px;
+      color: var(--text-soft);
+    }
+
+    .status-message.success {
+      color: #bbf7d0;
+    }
+
+    .last-order-box {
+      margin-top: 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(55, 65, 81, 1);
+      background: rgba(15, 23, 42, 0.95);
+      padding: 8px 10px;
+      display: none;
+    }
+
+    .last-order-box.show {
+      display: block;
+    }
+
+    .last-order-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .last-order-items {
+      display: grid;
+      gap: 4px;
+      font-size: 12px;
+      color: #e5e7eb;
+    }
+
+    .last-order-item {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      align-items: center;
+      padding: 5px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(31, 41, 55, 1);
+      background: rgba(2, 6, 23, 0.7);
+    }
+
+    .last-order-item small {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-top: 4px;
+      border-top: 1px dashed rgba(55, 65, 81, 0.9);
+      margin-top: -4px;
+    }
+
+    .footer-right {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .kbd {
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(55, 65, 81, 1);
+      font-size: 9px;
+      color: var(--text-soft);
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 16px;
+      }
+
+      .app {
+        padding: 18px 16px 18px;
+        border-radius: 22px;
+      }
+
+      main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .billing-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .summary-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .products-split {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+
+      .cart-list {
+        max-height: 220px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .header-right {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .pill {
+        flex: 1 1 140px;
+      }
+
+      #btnClearToday {
+        flex: 1 1 140px !important;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .product-card {
+        padding: 10px;
+      }
+
+      .customer-inputs {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .bill-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        padding: 10px 12px;
+      }
+
+      .cart-item {
+        grid-template-columns: 1.2fr auto auto;
+        grid-template-areas:
+          "name qty amt"
+          "remove remove remove";
+        gap: 6px 8px;
+      }
+
+      .cart-item-name { grid-area: name; }
+      .cart-item-qty { grid-area: qty; }
+      .cart-item-amount { grid-area: amt; }
+      .cart-item-remove { grid-area: remove; justify-self: stretch; }
+
+      .orders-list {
+        max-height: 210px;
+      }
+
+      .products-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .qr-wrap {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .qr-box {
+        width: 100%;
+        height: 180px;
+      }
+
+      .qr-box img,
+      .qr-box canvas {
+        width: 160px;
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="shop-title">
+        <div class="shop-badge">
+          <span class="shop-badge-dot"></span>
+          <span>Pressing & Ironing Studio</span>
+        </div>
+        <h1>MMM Iron Shop</h1>
+        <p class="subtitle">Quick ironing for vesti, saree, shirts & chudithar – simple daily billing for your shop.</p>
+      </div>
+      <div class="header-right">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span>Today Income</span>
+          <strong id="todayIncome">₹0</strong>
+        </div>
+        <button id="btnClearToday" type="button" class="btn btn-secondary" style="flex:0; padding:6px 10px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase;">
+          Clear Today
+        </button>
+        <div class="pill">
+          <span class="pill-key">Ctrl + N</span>
+          <span>New Bill</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="section-header">
+          <div>
+            <div class="section-title">Items</div>
+            <div class="section-subtitle">Tap item to add to cart, adjust quantity as needed.</div>
+          </div>
+          <div class="tiny-pill">Rate per piece (₹)</div>
+        </div>
+
+        <div class="products-split">
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title">Main Items</div>
+              <div class="tiny-pill">Tap to add</div>
+            </div>
+            <div class="products-grid" id="productsGridMain">
+              <!-- Products rendered by JS -->
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title">Saree</div>
+              <div class="tiny-pill">Tap to add</div>
+            </div>
+            <div class="products-grid" id="productsGridSaree">
+              <!-- Saree products rendered by JS -->
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title">Shirt (Sert)</div>
+              <div class="tiny-pill">Tap to add</div>
+            </div>
+            <div class="products-grid" id="productsGridShirts">
+              <!-- Shirt products rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <p class="note">Items & rates: Vesti ₹50, Normal Saree ₹50, Pattu Saree ₹90, Washing Shirt ₹30, Ironing Shirt ₹30, Washing + Ironing Shirt ₹30, Normal Shirt ₹30, Chudithar ₹30.</p>
+
+        <div class="cart-section">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Cart</div>
+              <div class="section-subtitle">Items selected for current customer.</div>
+            </div>
+            <div class="tiny-pill" id="cartItemCount">0 items</div>
+          </div>
+          <div class="cart-list" id="cartList"></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <div>
+            <div class="section-title">Billing</div>
+            <div class="section-subtitle">Select payment method and complete order.</div>
+          </div>
+          <div class="tiny-pill" id="billDate"></div>
+        </div>
+
+        <div class="billing-grid">
+          <div class="bill-box">
+            <div class="bill-row">
+              <span>Items Total</span>
+              <span id="itemsTotal">₹0</span>
+            </div>
+            <div class="bill-row">
+              <span>Discount</span>
+              <span id="discountLabel">₹0</span>
+            </div>
+            <div class="bill-row bill-total">
+              <span><strong>Bill Amount</strong></span>
+              <span class="bill-total-amount" id="billTotal">₹0</span>
+            </div>
+            <div class="bill-row" style="margin-top: 4px;">
+              <span>Payment Method</span>
+            </div>
+            <div class="payment-methods" id="paymentMethods">
+              <button class="pay-chip selected" data-method="Cash">Cash</button>
+              <button class="pay-chip" data-method="UPI">UPI</button>
+              <button class="pay-chip" data-method="Card">Card</button>
+            </div>
+
+            <div class="bill-actions">
+              <button id="btnClear" class="btn btn-secondary" type="button">Clear Bill</button>
+              <button id="btnComplete" class="btn btn-primary" type="button">
+                Complete Order
+              </button>
+            </div>
+            <p id="orderStatus" class="status-message">No order completed yet.</p>
+            <div id="lastOrderBox" class="last-order-box" aria-live="polite">
+              <div class="last-order-title">
+                <span>Last order items</span>
+                <span id="lastOrderTotal"></span>
+              </div>
+              <div id="lastOrderItems" class="last-order-items"></div>
+            </div>
+            <p class="note">Order is saved to this browser only for monthly income summary.</p>
+          </div>
+
+          <div class="bill-box">
+            <div class="customer-inputs">
+              <div class="field">
+                <label for="customerName">Customer Name (optional)</label>
+                <input id="customerName" type="text" placeholder="Eg. Kumar" />
+              </div>
+              <div class="field">
+                <label for="customerPhone">Phone (optional)</label>
+                <input id="customerPhone" type="tel" placeholder="Eg. 98765 43210" />
+              </div>
+            </div>
+            <div class="field" style="margin-top: 4px;">
+              <label for="notes">Note (optional)</label>
+              <input id="notes" type="text" placeholder="Eg. Evening delivery, urgent press…" />
+            </div>
+          </div>
+
+          <div class="bill-box" id="upiQrSection" style="display:none;">
+            <div class="bill-row" style="margin-bottom: 2px;">
+              <span><strong>Shop Owner UPI QR</strong></span>
+              <span class="tiny-pill" style="border-style:dashed;">Scan & Pay</span>
+            </div>
+            <div class="qr-wrap">
+              <div>
+                <div class="customer-inputs" style="grid-template-columns:minmax(0,1fr); margin-top:0;">
+                  <div class="field">
+                    <label for="ownerUpiId">Owner UPI ID</label>
+                    <input id="ownerUpiId" type="text" placeholder="Eg. mmmironshop@upi" />
+                  </div>
+                  <div class="field">
+                    <label for="ownerUpiName">Payee Name (optional)</label>
+                    <input id="ownerUpiName" type="text" placeholder="Eg. MMM Iron Shop" />
+                  </div>
+                </div>
+                <div class="customer-inputs" style="grid-template-columns: minmax(0, 1fr); margin-top: 6px;">
+                  <div class="field">
+                    <label for="ownerQrFile">Owner QR Image (optional)</label>
+                    <input id="ownerQrFile" type="file" accept="image/*" />
+                  </div>
+                </div>
+                <div class="bill-row" style="justify-content:flex-start; gap:10px; margin-top: 2px;">
+                  <label style="display:flex; align-items:center; gap:8px; font-size:11px; color: var(--text-soft); cursor:pointer;">
+                    <input id="useQrImage" type="checkbox" checked style="accent-color: var(--accent);" />
+                    Use QR image (recommended)
+                  </label>
+                </div>
+                <p class="qr-hint">QR updates with current bill amount. (Saved in this browser.)</p>
+              </div>
+              <div class="qr-box">
+                <img id="upiQrImage" alt="Owner UPI QR" style="display:none;" />
+                <div id="upiQr"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 10px;">
+          <div>
+            <div class="section-title">Summary</div>
+            <div class="section-subtitle">Monthly income & recent orders.</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div class="tiny-pill">Local summary – browser only</div>
+            <button id="btnClearHistory" type="button" class="btn btn-secondary" style="padding: 4px 10px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;">Clear History</button>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="stat-card">
+            <div class="stat-label">This Month Income</div>
+            <div class="stat-main">
+              <span id="monthIncome">₹0</span>
+              <span class="stat-sub" id="monthOrders">0 orders</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:2px;">
+              <div style="border:1px solid rgba(55,65,81,1); border-radius:12px; padding:6px 8px; background:rgba(15,23,42,0.95);">
+                <div class="stat-label" style="font-size:9px;">Cash</div>
+                <div style="font-weight:700; color:#e5e7eb; font-size:13px;" id="monthCash">₹0</div>
+              </div>
+              <div style="border:1px solid rgba(55,65,81,1); border-radius:12px; padding:6px 8px; background:rgba(15,23,42,0.95);">
+                <div class="stat-label" style="font-size:9px;">UPI</div>
+                <div style="font-weight:700; color:#e5e7eb; font-size:13px;" id="monthUpi">₹0</div>
+              </div>
+              <div style="border:1px solid rgba(55,65,81,1); border-radius:12px; padding:6px 8px; background:rgba(15,23,42,0.95);">
+                <div class="stat-label" style="font-size:9px;">Card</div>
+                <div style="font-weight:700; color:#e5e7eb; font-size:13px;" id="monthCard">₹0</div>
+              </div>
+            </div>
+            <div class="month-select">
+              <span class="stat-sub">Change month to view previous income.</span>
+              <select id="monthSelector"></select>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Recent Orders</div>
+            <div class="orders-list" id="ordersList">
+              No orders yet. Complete an order to see history here.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Simple billing for MMM Iron Shop – all data stored safely in this browser only.</span>
+      <div class="footer-right">
+        <span class="kbd">Click item</span>
+        <span class="kbd">Ctrl + N = New bill</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script>
+    const PRODUCTS = [
+      { id: "vesti", name: "Vesti", price: 50 },
+      { id: "normal_saree", name: "Normal Saree", price: 50 },
+      { id: "pattu_saree", name: "Pattu Saree", price: 90 },
+      { id: "shirt_washing", name: "Washing Shirt", price: 30 },
+      { id: "shirt_ironing", name: "Ironing Shirt", price: 30 },
+      { id: "shirt_wash_iron", name: "Washing + Ironing Shirt", price: 30 },
+      { id: "shirt_normal", name: "Normal Shirt", price: 30 },
+      { id: "chudithar", name: "Chudithar", price: 30 },
+    ];
+
+    const STORAGE_KEY_ORDERS = "mmm_iron_shop_orders_v1";
+    const STORAGE_KEY_OWNER_UPI = "mmm_iron_shop_owner_upi_v1";
+    const STORAGE_KEY_OWNER_QR_IMAGE = "mmm_iron_shop_owner_qr_image_v1";
+
+    const els = {
+      productsGridMain: document.getElementById("productsGridMain"),
+      productsGridSaree: document.getElementById("productsGridSaree"),
+      productsGridShirts: document.getElementById("productsGridShirts"),
+      cartList: document.getElementById("cartList"),
+      cartItemCount: document.getElementById("cartItemCount"),
+      itemsTotal: document.getElementById("itemsTotal"),
+      discountLabel: document.getElementById("discountLabel"),
+      billTotal: document.getElementById("billTotal"),
+      billDate: document.getElementById("billDate"),
+      todayIncome: document.getElementById("todayIncome"),
+      paymentMethods: document.getElementById("paymentMethods"),
+      btnClear: document.getElementById("btnClear"),
+      btnComplete: document.getElementById("btnComplete"),
+      btnClearToday: document.getElementById("btnClearToday"),
+      orderStatus: document.getElementById("orderStatus"),
+      lastOrderBox: document.getElementById("lastOrderBox"),
+      lastOrderItems: document.getElementById("lastOrderItems"),
+      lastOrderTotal: document.getElementById("lastOrderTotal"),
+      customerName: document.getElementById("customerName"),
+      customerPhone: document.getElementById("customerPhone"),
+      notes: document.getElementById("notes"),
+      upiQrSection: document.getElementById("upiQrSection"),
+      ownerUpiId: document.getElementById("ownerUpiId"),
+      ownerUpiName: document.getElementById("ownerUpiName"),
+      ownerQrFile: document.getElementById("ownerQrFile"),
+      useQrImage: document.getElementById("useQrImage"),
+      upiQrImage: document.getElementById("upiQrImage"),
+      upiQr: document.getElementById("upiQr"),
+      monthIncome: document.getElementById("monthIncome"),
+      monthOrders: document.getElementById("monthOrders"),
+      monthCash: document.getElementById("monthCash"),
+      monthUpi: document.getElementById("monthUpi"),
+      monthCard: document.getElementById("monthCard"),
+      monthSelector: document.getElementById("monthSelector"),
+      ordersList: document.getElementById("ordersList"),
+      btnClearHistory: document.getElementById("btnClearHistory"),
+    };
+
+    let cart = {};
+    let selectedPayment = "Cash";
+    let orders = [];
+    let qr = null;
+
+    function formatCurrency(amount) {
+      return "₹" + amount.toFixed(0);
+    }
+
+    function formatDateTime(ts) {
+      const d = new Date(ts);
+      return d.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    }
+
+    function getDateKey(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getMonthKey(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      return `${y}-${m}`;
+    }
+
+    function loadOrders() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_ORDERS);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed;
+      } catch (e) {
+        console.error("Failed to load orders", e);
+        return [];
+      }
+    }
+
+    function saveOrders() {
+      try {
+        localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
+      } catch (e) {
+        console.error("Failed to save orders", e);
+      }
+    }
+
+    function renderProducts() {
+      els.productsGridMain.innerHTML = "";
+      els.productsGridSaree.innerHTML = "";
+      els.productsGridShirts.innerHTML = "";
+      PRODUCTS.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.dataset.id = p.id;
+
+        const name = document.createElement("div");
+        name.className = "product-name";
+        name.textContent = p.name;
+
+        const meta = document.createElement("div");
+        meta.className = "product-meta";
+        meta.textContent = "Service • Per piece";
+
+        const row = document.createElement("div");
+        row.className = "product-row";
+
+        const price = document.createElement("span");
+        price.className = "product-price";
+        price.textContent = formatCurrency(p.price);
+
+        const qtyControl = document.createElement("div");
+        qtyControl.className = "qty-control";
+        qtyControl.addEventListener("click", (e) => {
+          e.stopPropagation();
+        });
+
+        const minus = document.createElement("button");
+        minus.type = "button";
+        minus.className = "qty-btn";
+        minus.textContent = "−";
+        minus.addEventListener("click", () => updateCart(p.id, -1));
+
+        const value = document.createElement("span");
+        value.className = "qty-value";
+        value.textContent = "0";
+        value.dataset.forProduct = p.id;
+
+        const plus = document.createElement("button");
+        plus.type = "button";
+        plus.className = "qty-btn";
+        plus.textContent = "+";
+        plus.addEventListener("click", () => updateCart(p.id, 1));
+
+        qtyControl.appendChild(minus);
+        qtyControl.appendChild(value);
+        qtyControl.appendChild(plus);
+
+        row.appendChild(price);
+        row.appendChild(qtyControl);
+
+        card.appendChild(name);
+        card.appendChild(meta);
+        card.appendChild(row);
+
+        card.addEventListener("click", () => updateCart(p.id, 1));
+
+        const isShirt = p.id.startsWith("shirt_") || /shirt/i.test(p.name);
+        const isSaree = p.id.includes("saree") || /saree/i.test(p.name);
+        const target = isShirt ? els.productsGridShirts : isSaree ? els.productsGridSaree : els.productsGridMain;
+        target.appendChild(card);
+      });
+    }
+
+    function updateCart(productId, delta) {
+      const current = cart[productId] || 0;
+      let next = current + delta;
+      if (next < 0) next = 0;
+      if (next === 0) {
+        delete cart[productId];
+      } else {
+        cart[productId] = next;
+      }
+      renderCart();
+    }
+
+    function removeFromCart(productId) {
+      delete cart[productId];
+      renderCart();
+    }
+
+    function setCartQty(productId, qty) {
+      const n = Number(qty);
+      if (!Number.isFinite(n)) return;
+      const next = Math.max(0, Math.floor(n));
+      if (next === 0) delete cart[productId];
+      else cart[productId] = next;
+      renderCart();
+    }
+
+    function renderCart() {
+      const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
+      els.cartList.innerHTML = "";
+
+      if (entries.length === 0) {
+        els.cartList.innerHTML = '<div class="cart-empty">Cart empty. Click any item to add to this bill.</div>';
+      } else {
+        entries.forEach(([productId, qty]) => {
+          const product = PRODUCTS.find((p) => p.id === productId);
+          if (!product) return;
+          const amount = product.price * qty;
+          const row = document.createElement("div");
+          row.className = "cart-item";
+
+          const name = document.createElement("div");
+          name.className = "cart-item-name";
+          name.textContent = product.name;
+
+          const qtyWrap = document.createElement("div");
+          qtyWrap.className = "cart-item-qty";
+
+          const qtyInput = document.createElement("input");
+          qtyInput.className = "cart-qty-input";
+          qtyInput.type = "number";
+          qtyInput.min = "0";
+          qtyInput.step = "1";
+          qtyInput.inputMode = "numeric";
+          qtyInput.value = String(qty);
+          qtyInput.title = "Enter pcs";
+          qtyInput.addEventListener("click", (e) => e.stopPropagation());
+          qtyInput.addEventListener("keydown", (e) => e.stopPropagation());
+          qtyInput.addEventListener("input", () => {
+            // live update without losing focus
+            const v = qtyInput.value;
+            const n = Number(v);
+            if (Number.isFinite(n) && n >= 0) {
+              cart[productId] = Math.floor(n);
+              if (cart[productId] === 0) delete cart[productId];
+              // Update totals without full rerender to keep cursor stable
+              const entriesNow = Object.entries(cart).filter(([, q]) => q > 0);
+              const totalQtyNow = entriesNow.reduce((sum, [, q]) => sum + q, 0);
+              const itemsTotalNow = entriesNow.reduce((sum, [pid, q]) => {
+                const p = PRODUCTS.find((pp) => pp.id === pid);
+                return sum + (p ? p.price * q : 0);
+              }, 0);
+              els.cartItemCount.textContent = totalQtyNow + (totalQtyNow === 1 ? " item" : " items");
+              const discount = 0;
+              els.itemsTotal.textContent = formatCurrency(itemsTotalNow);
+              els.discountLabel.textContent = formatCurrency(discount);
+              els.billTotal.textContent = formatCurrency(itemsTotalNow - discount);
+              const hasItems = itemsTotalNow > 0;
+              els.btnComplete.disabled = !hasItems;
+              els.btnClear.disabled =
+                !hasItems && !els.customerName.value && !els.customerPhone.value && !els.notes.value;
+              updateUpiQr();
+            }
+          });
+          qtyInput.addEventListener("change", () => setCartQty(productId, qtyInput.value));
+
+          const pcsLabel = document.createElement("div");
+          pcsLabel.style.fontSize = "10px";
+          pcsLabel.style.color = "var(--text-muted)";
+          pcsLabel.style.marginTop = "3px";
+          pcsLabel.textContent = "pcs";
+
+          qtyWrap.appendChild(qtyInput);
+          qtyWrap.appendChild(pcsLabel);
+
+          const amt = document.createElement("div");
+          amt.className = "cart-item-amount";
+          amt.textContent = formatCurrency(amount);
+
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.className = "cart-item-remove";
+          removeBtn.textContent = "Remove";
+          removeBtn.addEventListener("click", () => removeFromCart(productId));
+
+          row.appendChild(name);
+          row.appendChild(qtyWrap);
+          row.appendChild(amt);
+          row.appendChild(removeBtn);
+
+          els.cartList.appendChild(row);
+        });
+      }
+
+      const totalQty = entries.reduce((sum, [, qty]) => sum + qty, 0);
+      const itemsTotal = entries.reduce((sum, [productId, qty]) => {
+        const p = PRODUCTS.find((pp) => pp.id === productId);
+        return sum + (p ? p.price * qty : 0);
+      }, 0);
+
+      els.cartItemCount.textContent = totalQty + (totalQty === 1 ? " item" : " items");
+
+      const qtyValues = document.querySelectorAll(".qty-value");
+      qtyValues.forEach((el) => {
+        const pid = el.dataset.forProduct;
+        el.textContent = cart[pid] || 0;
+      });
+
+      const discount = 0;
+      els.itemsTotal.textContent = formatCurrency(itemsTotal);
+      els.discountLabel.textContent = formatCurrency(discount);
+      els.billTotal.textContent = formatCurrency(itemsTotal - discount);
+
+      const hasItems = itemsTotal > 0;
+      els.btnComplete.disabled = !hasItems;
+      els.btnClear.disabled = !hasItems && !els.customerName.value && !els.customerPhone.value && !els.notes.value;
+
+      updateUpiQr();
+    }
+
+    function setPaymentMethod(method) {
+      selectedPayment = method;
+      const chips = els.paymentMethods.querySelectorAll(".pay-chip");
+      chips.forEach((chip) => {
+        chip.classList.toggle("selected", chip.dataset.method === method);
+      });
+      els.upiQrSection.style.display = selectedPayment === "UPI" ? "" : "none";
+      updateUpiQr();
+    }
+
+    function clearBill() {
+      cart = {};
+      els.customerName.value = "";
+      els.customerPhone.value = "";
+      els.notes.value = "";
+      renderCart();
+    }
+
+    function getCartTotal() {
+      const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
+      const itemsTotal = entries.reduce((sum, [productId, qty]) => {
+        const p = PRODUCTS.find((pp) => pp.id === productId);
+        return sum + (p ? p.price * qty : 0);
+      }, 0);
+      return itemsTotal;
+    }
+
+    function loadOwnerUpi() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_OWNER_UPI);
+        if (!raw) return { upiId: "", name: "MMM Iron Shop" };
+        const parsed = JSON.parse(raw);
+        return {
+          upiId: typeof parsed.upiId === "string" ? parsed.upiId : "",
+          name: typeof parsed.name === "string" ? parsed.name : "MMM Iron Shop",
+        };
+      } catch {
+        return { upiId: "", name: "MMM Iron Shop" };
+      }
+    }
+
+    function loadOwnerQrImage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_OWNER_QR_IMAGE);
+        if (typeof raw === "string" && raw.startsWith("data:image/")) return raw;
+      } catch {}
+      return null;
+    }
+
+    function saveOwnerQrImage(dataUrl) {
+      try {
+        if (!dataUrl) {
+          localStorage.removeItem(STORAGE_KEY_OWNER_QR_IMAGE);
+          return;
+        }
+        localStorage.setItem(STORAGE_KEY_OWNER_QR_IMAGE, dataUrl);
+      } catch (e) {
+        console.error("Failed to save owner QR image", e);
+        alert("QR image is too large to save. Please choose a smaller image.");
+      }
+    }
+
+    function saveOwnerUpi() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY_OWNER_UPI,
+          JSON.stringify({ upiId: els.ownerUpiId.value.trim(), name: els.ownerUpiName.value.trim() })
+        );
+      } catch (e) {
+        console.error("Failed to save owner UPI", e);
+      }
+    }
+
+    function buildUpiLink(upiId, name, amount) {
+      const params = new URLSearchParams();
+      params.set("pa", upiId);
+      if (name) params.set("pn", name);
+      if (Number.isFinite(amount) && amount > 0) params.set("am", amount.toFixed(0));
+      params.set("cu", "INR");
+      return `upi://pay?${params.toString()}`;
+    }
+
+    function updateUpiQr() {
+      if (selectedPayment !== "UPI") return;
+      if (!els.upiQr) return;
+
+      const upiId = els.ownerUpiId.value.trim();
+      const name = els.ownerUpiName.value.trim();
+      const amount = getCartTotal();
+
+      const useImage = !!els.useQrImage?.checked;
+      if (els.upiQr) els.upiQr.innerHTML = "";
+
+      const imgSrc = els.upiQrImage?.getAttribute("src") || "";
+      const hasImg = typeof imgSrc === "string" && imgSrc.length > 0;
+      if (els.upiQrImage) {
+        els.upiQrImage.style.display = useImage && hasImg ? "" : "none";
+      }
+      if (useImage && hasImg) {
+        return;
+      }
+
+      if (!upiId) {
+        els.upiQr.innerHTML = '<div class="cart-empty" style="background:transparent; border:none; padding:0;">Enter owner UPI ID to generate QR.</div>';
+        return;
+      }
+
+      const text = buildUpiLink(upiId, name, amount);
+      try {
+        qr = new QRCode(els.upiQr, {
+          text,
+          width: 140,
+          height: 140,
+          colorDark: "#0b1220",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M,
+        });
+      } catch (e) {
+        console.error("QR generation failed", e);
+        els.upiQr.innerHTML = '<div class="cart-empty" style="background:transparent; border:none; padding:0;">QR not supported in this browser.</div>';
+      }
+    }
+
+    function completeOrder() {
+      const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
+      if (entries.length === 0) {
+        alert("Add at least one item to complete order.");
+        return;
+      }
+
+      const itemsTotal = entries.reduce((sum, [productId, qty]) => {
+        const p = PRODUCTS.find((pp) => pp.id === productId);
+        return sum + (p ? p.price * qty : 0);
+      }, 0);
+
+      const discount = 0;
+      const total = itemsTotal - discount;
+      const now = new Date();
+
+      const order = {
+        id: "ORD-" + Math.random().toString(36).slice(2, 8).toUpperCase(),
+        timestamp: now.toISOString(),
+        dateKey: getDateKey(now),
+        monthKey: getMonthKey(now),
+        items: entries.map(([productId, qty]) => {
+          const p = PRODUCTS.find((pp) => pp.id === productId);
+          return {
+            productId,
+            name: p ? p.name : productId,
+            qty,
+            price: p ? p.price : 0,
+          };
+        }),
+        itemsTotal,
+        discount,
+        total,
+        payment: selectedPayment,
+        customerName: els.customerName.value.trim() || null,
+        customerPhone: els.customerPhone.value.trim() || null,
+        notes: els.notes.value.trim() || null,
+      };
+
+      orders.unshift(order);
+      saveOrders();
+      updateSummary();
+
+      alert("Order completed for " + formatCurrency(total) + " via " + selectedPayment + ".");
+      if (els.orderStatus) {
+        els.orderStatus.textContent =
+          "Completed: " +
+          formatCurrency(total) +
+          " via " +
+          selectedPayment +
+          " at " +
+          formatDateTime(order.timestamp);
+        els.orderStatus.classList.add("success");
+      }
+      if (els.lastOrderBox && els.lastOrderItems && els.lastOrderTotal) {
+        els.lastOrderItems.innerHTML = "";
+        order.items.forEach((it) => {
+          const row = document.createElement("div");
+          row.className = "last-order-item";
+
+          const name = document.createElement("div");
+          name.innerHTML = `<div>${it.name}</div><small>₹${it.price} each</small>`;
+
+          const qty = document.createElement("div");
+          qty.style.textAlign = "right";
+          qty.innerHTML = `<div>${it.qty} pcs</div><small>Qty</small>`;
+
+          const amt = document.createElement("div");
+          amt.style.textAlign = "right";
+          amt.style.fontWeight = "700";
+          amt.style.color = "#f97316";
+          amt.innerHTML = `<div>${formatCurrency(it.price * it.qty)}</div><small>Amount</small>`;
+
+          row.appendChild(name);
+          row.appendChild(qty);
+          row.appendChild(amt);
+          els.lastOrderItems.appendChild(row);
+        });
+        els.lastOrderTotal.textContent = formatCurrency(order.total) + " • " + (order.payment || "Cash");
+        els.lastOrderBox.classList.add("show");
+      }
+      clearBill();
+    }
+
+    function buildMonthOptions() {
+      const monthKeys = new Set();
+      orders.forEach((order) => {
+        if (order.monthKey) monthKeys.add(order.monthKey);
+      });
+      monthKeys.add(getMonthKey(new Date()));
+      const arr = Array.from(monthKeys).sort().reverse();
+
+      if (arr.length === 0) {
+        const current = getMonthKey(new Date());
+        arr.push(current);
+      }
+
+      els.monthSelector.innerHTML = "";
+      arr.forEach((mk) => {
+        const opt = document.createElement("option");
+        opt.value = mk;
+        const [y, m] = mk.split("-");
+        const date = new Date(Number(y), Number(m) - 1, 1);
+        opt.textContent = date.toLocaleString("en-IN", {
+          month: "short",
+          year: "numeric",
+        });
+        els.monthSelector.appendChild(opt);
+      });
+
+      const currentKey = getMonthKey(new Date());
+      if (arr.includes(currentKey)) {
+        els.monthSelector.value = currentKey;
+      }
+    }
+
+    function updateSummary() {
+      buildMonthOptions();
+
+      const selMonth = els.monthSelector.value || getMonthKey(new Date());
+      const monthOrders = orders.filter((o) => o.monthKey === selMonth);
+      const monthIncome = monthOrders.reduce((sum, o) => sum + (o.total || 0), 0);
+      els.monthIncome.textContent = formatCurrency(monthIncome);
+      els.monthOrders.textContent = `${monthOrders.length} order${monthOrders.length === 1 ? "" : "s"}`;
+
+      const monthCash = monthOrders
+        .filter((o) => (o.payment || "Cash") === "Cash")
+        .reduce((sum, o) => sum + (o.total || 0), 0);
+      const monthUpi = monthOrders
+        .filter((o) => (o.payment || "Cash") === "UPI")
+        .reduce((sum, o) => sum + (o.total || 0), 0);
+      const monthCard = monthOrders
+        .filter((o) => (o.payment || "Cash") === "Card")
+        .reduce((sum, o) => sum + (o.total || 0), 0);
+      els.monthCash.textContent = formatCurrency(monthCash);
+      els.monthUpi.textContent = formatCurrency(monthUpi);
+      els.monthCard.textContent = formatCurrency(monthCard);
+
+      const todayKey = getDateKey(new Date());
+      const todayOrders = orders.filter((o) => o.dateKey === todayKey);
+      const todayTotal = todayOrders.reduce((sum, o) => sum + (o.total || 0), 0);
+      els.todayIncome.textContent = formatCurrency(todayTotal);
+
+      if (orders.length === 0) {
+        els.ordersList.textContent = "No orders yet. Complete an order to see history here.";
+      } else {
+        els.ordersList.innerHTML = "";
+        orders.slice(0, 20).forEach((o) => {
+          const row = document.createElement("div");
+          row.className = "order-row";
+
+          const main = document.createElement("div");
+          main.className = "order-row-main";
+
+          const title = document.createElement("div");
+          title.className = "order-row-title";
+          const when = formatDateTime(o.timestamp);
+          const name = o.customerName ? ` • ${o.customerName}` : "";
+          title.textContent = `${o.id}${name} – ${when}`;
+
+          const items = document.createElement("div");
+          items.className = "order-row-items";
+          const itemStr = o.items
+            .map((it) => `${it.name} x ${it.qty}`)
+            .join(", ");
+          items.textContent = itemStr;
+
+          const tag = document.createElement("div");
+          tag.className = "order-tag";
+          const dot = document.createElement("span");
+          dot.className = "order-tag-dot";
+          const text = document.createElement("span");
+          text.textContent = o.payment || "Cash";
+          tag.appendChild(dot);
+          tag.appendChild(text);
+
+          main.appendChild(title);
+          main.appendChild(items);
+          main.appendChild(tag);
+
+          const amount = document.createElement("div");
+          amount.className = "order-row-amount";
+          amount.textContent = formatCurrency(o.total || 0);
+
+          row.appendChild(main);
+          row.appendChild(amount);
+          els.ordersList.appendChild(row);
+        });
+      }
+    }
+
+    function clearHistory() {
+      if (!orders.length) {
+        alert("No orders to clear.");
+        return;
+      }
+      const ok = confirm("Clear all saved orders and income history? This cannot be undone.");
+      if (!ok) return;
+      orders = [];
+      try {
+        localStorage.removeItem(STORAGE_KEY_ORDERS);
+      } catch (e) {
+        console.error("Failed to clear stored orders", e);
+      }
+      updateSummary();
+      alert("All order history cleared.");
+    }
+
+    function clearToday() {
+      if (!orders.length) {
+        alert("No orders to clear for today.");
+        return;
+      }
+      const todayKey = getDateKey(new Date());
+      const hasToday = orders.some((o) => o.dateKey === todayKey);
+      if (!hasToday) {
+        alert("No orders found for today.");
+        return;
+      }
+      const ok = confirm("Clear all orders for today only? This cannot be undone.");
+      if (!ok) return;
+      orders = orders.filter((o) => o.dateKey !== todayKey);
+      saveOrders();
+      updateSummary();
+      alert("Today's orders cleared.");
+    }
+
+    function init() {
+      const now = new Date();
+      els.billDate.textContent = now.toLocaleString("en-IN", {
+        weekday: "short",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      });
+
+      renderProducts();
+
+      orders = loadOrders();
+
+      const ownerUpi = loadOwnerUpi();
+      els.ownerUpiId.value = ownerUpi.upiId || "";
+      els.ownerUpiName.value = ownerUpi.name || "MMM Iron Shop";
+      els.ownerUpiId.addEventListener("input", () => {
+        saveOwnerUpi();
+        updateUpiQr();
+      });
+      els.ownerUpiName.addEventListener("input", () => {
+        saveOwnerUpi();
+        updateUpiQr();
+      });
+
+      const savedQr = loadOwnerQrImage();
+      if (savedQr && els.upiQrImage) {
+        els.upiQrImage.src = savedQr;
+      } else if (els.upiQrImage) {
+        // Preload the image you provided (works on this computer).
+        els.upiQrImage.src =
+          "file:///C:/Users/S.Ragu%20Prasath/.cursor/projects/c-Users-S-Ragu-Prasath-OneDrive-Documents-suresh/assets/c__Users_S.Ragu_Prasath_AppData_Roaming_Cursor_User_workspaceStorage_6bc67636264910cc60cecb7284fe83cf_images_Screenshot_20260310_142829_GPay-be440730-bad1-4d00-a3e9-b0bddd419d9b.png";
+      }
+
+      if (els.useQrImage) {
+        els.useQrImage.addEventListener("change", updateUpiQr);
+      }
+
+      if (els.ownerQrFile) {
+        els.ownerQrFile.addEventListener("change", async () => {
+          const file = els.ownerQrFile.files && els.ownerQrFile.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const dataUrl = String(reader.result || "");
+            if (els.upiQrImage) els.upiQrImage.src = dataUrl;
+            saveOwnerQrImage(dataUrl);
+            if (els.useQrImage) els.useQrImage.checked = true;
+            updateUpiQr();
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      els.paymentMethods.addEventListener("click", (e) => {
+        const btn = e.target.closest(".pay-chip");
+        if (!btn) return;
+        setPaymentMethod(btn.dataset.method);
+      });
+
+      els.btnClear.addEventListener("click", clearBill);
+      els.btnComplete.addEventListener("click", completeOrder);
+      els.btnClearToday.addEventListener("click", clearToday);
+      els.btnClearHistory.addEventListener("click", clearHistory);
+
+      [els.customerName, els.customerPhone, els.notes].forEach((input) => {
+        input.addEventListener("input", () => {
+          els.btnClear.disabled =
+            Object.keys(cart).length === 0 &&
+            !els.customerName.value &&
+            !els.customerPhone.value &&
+            !els.notes.value;
+        });
+      });
+
+      els.monthSelector.addEventListener("change", updateSummary);
+
+      window.addEventListener("keydown", (e) => {
+        if (e.ctrlKey && (e.key === "n" || e.key === "N")) {
+          e.preventDefault();
+          clearBill();
+        }
+      });
+
+      renderCart();
+      updateSummary();
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
+
